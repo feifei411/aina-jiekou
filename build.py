@@ -9,15 +9,19 @@ REPO = "feifei411/aina-jiekou"
 # 2026-12-30 佬真机反馈 jsdelivr 关梯慢/要开梯，逐条实测后换线：
 # 主用 jsdmirror（jsdelivr 国内镜像），备用 onmicrosoft（国内镜像）/gh-proxy，
 # 旧 jsdelivr/statically/fastly 保留作后备。每条配置内地址走自己那条线。
+# 配置内文件地址钉 commit 号：@main 分支缓存最长 12 小时，purge 也刷不掉，
+# 钉号立刻是新版。改 py/live 后先推一版，再把 REF 更新成那版 commit 重跑本脚本再推。
+REF = "bb4a89b83210c3d98312453a839de7fdfe0cdc10"
 BASES = {
-    "config.json": "https://cdn.jsdmirror.com/gh/%s@main" % REPO,
-    "config-onmicrosoft.json": "https://jsd.onmicrosoft.cn/gh/%s@main" % REPO,
-    "config-ghproxy.json": "https://gh-proxy.com/https://raw.githubusercontent.com/%s/main" % REPO,
-    "config-jsdelivr.json": "https://cdn.jsdelivr.net/gh/%s@main" % REPO,
-    "config-githack.json": "https://rawcdn.githack.com/%s/main" % REPO,
-    "config-fastly.json": "https://fastly.jsdelivr.net/gh/%s@main" % REPO,
-    "config-statically.json": "https://cdn.statically.io/gh/%s/main" % REPO,
-    "config-raw.json": "https://raw.githubusercontent.com/%s/main" % REPO,
+    "config.json": "https://cdn.jsdmirror.com/gh/%s@%s" % (REPO, REF),
+    "config-cn.json": "https://cdn.jsdmirror.com/gh/%s@%s" % (REPO, REF),
+    "config-onmicrosoft.json": "https://jsd.onmicrosoft.cn/gh/%s@%s" % (REPO, REF),
+    "config-ghproxy.json": "https://gh-proxy.com/https://raw.githubusercontent.com/%s/%s" % (REPO, REF),
+    "config-jsdelivr.json": "https://cdn.jsdelivr.net/gh/%s@%s" % (REPO, REF),
+    "config-githack.json": "https://rawcdn.githack.com/%s/%s" % (REPO, REF),
+    "config-fastly.json": "https://fastly.jsdelivr.net/gh/%s@%s" % (REPO, REF),
+    "config-statically.json": "https://cdn.statically.io/gh/%s/%s" % (REPO, REF),
+    "config-raw.json": "https://raw.githubusercontent.com/%s/%s" % (REPO, REF),
 }
 
 PY_SITES = [
