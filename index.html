@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AINA 接口 · 爱na影视</title>
+<meta name="description" content="AINA 接口地址，复制到空壳软件配置中即可使用">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0b0b10;color:#f2ead8;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(900px 500px at 80% -10%,rgba(212,175,55,.22),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(120,80,200,.16),transparent 60%),#0b0b10;z-index:-1}
+.wrap{max-width:880px;margin:0 auto;padding:56px 20px 80px}
+.logo{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 40px rgba(212,175,55,.35);display:block}
+h1{font-size:44px;letter-spacing:2px;margin:22px 0 6px;background:linear-gradient(90deg,#f6e27a,#d4af37,#fff3c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#b8ad93;font-size:16px;line-height:1.7}
+h2{font-size:20px;margin:44px 0 14px;color:#f6e27a;letter-spacing:1px}
+.card{background:rgba(255,255,255,.045);border:1px solid rgba(212,175,55,.22);border-radius:16px;padding:16px 18px;margin-bottom:12px;backdrop-filter:blur(6px)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;background:#d4af37;color:#1a1405;font-weight:700;white-space:nowrap}
+.tag.alt{background:rgba(212,175,55,.16);color:#f6e27a;border:1px solid rgba(212,175,55,.4)}
+.url{flex:1;min-width:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;word-break:break-all;color:#fff}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:700;background:linear-gradient(90deg,#f6e27a,#d4af37);color:#1a1405;transition:transform .12s}
+button:active{transform:scale(.96)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.site{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:18px}
+.site b{font-size:17px;display:block;margin-bottom:6px}
+.site span{color:#b8ad93;font-size:13px;line-height:1.6}
+ol{padding-left:22px;color:#d8cfb6;line-height:2;font-size:15px}
+.note{color:#8f866e;font-size:13px;line-height:1.8;margin-top:14px}
+footer{margin-top:60px;color:#6f6752;font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#d4af37;color:#1a1405;font-weight:700;padding:11px 24px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="wrap">
+  <img class="logo" src="logo.png" alt="AINA">
+  <h1>AINA 接口</h1>
+  <p class="sub">爱na影视自家接口。复制下方地址到空壳软件的「接口配置」里，保存激活即可使用。<br>鬼片、短剧、动画、直播一填全出来，站失效自动更新，不用重新导入。</p>
+
+  <h2>接口地址</h2>
+  <div class="card"><div class="row"><span class="tag">主用</span>
+    <span class="url" id="u1">https://cdn.jsdelivr.net/gh/feifei411/aina-jiekou@main/config.json</span>
+    <button onclick="cp('u1')">复制</button></div></div>
+  <div class="card"><div class="row"><span class="tag alt">备用一</span>
+    <span class="url" id="u2">https://fastly.jsdelivr.net/gh/feifei411/aina-jiekou@main/config-fastly.json</span>
+    <button onclick="cp('u2')">复制</button></div></div>
+  <div class="card"><div class="row"><span class="tag alt">备用二</span>
+    <span class="url" id="u3">https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/config-ghproxy.json</span>
+    <button onclick="cp('u3')">复制</button></div></div>
+  <div class="card"><div class="row"><span class="tag alt">备用三</span>
+    <span class="url" id="u4">https://cdn.statically.io/gh/feifei411/aina-jiekou/main/config-statically.json</span>
+    <button onclick="cp('u4')">复制</button></div></div>
+  <p class="note">主用拉不到就换备用，几个地址内容一样，只是线路不同。</p>
+
+  <h2>站点清单</h2>
+  <div class="grid">
+    <div class="site"><b>👻 鬼片大全</b><span>林正英打头，港台 / 大陆 / 日韩 / 泰国 / 欧美鬼片，关梯能开</span></div>
+    <div class="site"><b>📱 短剧大全</b><span>豪门总裁、古装宫廷、甜宠、逆袭战神等 9 类，每类 420 部</span></div>
+    <div class="site"><b>🎬 动画大全</b><span>国漫、日漫、欧美动画、儿童动画、动画电影、宫崎骏专类</span></div>
+    <div class="site"><b>📺 直播频道</b><span>央视、卫视、地方台、港台等 242 个频道，带节目单</span></div>
+    <div class="site"><b>🌪️ 采集兜底 ×6</b><span>暴风、非凡、魔都、360、金鹰、iKun，全站影视搜索</span></div>
+    <div class="site"><b>📡 直播源</b><span>接口自带直播列表，壳子直播页直接看，带 EPG 节目单</span></div>
+  </div>
+
+  <h2>怎么用</h2>
+  <ol>
+    <li>打开 AINA影视，进「设置 → 接口配置」</li>
+    <li>添加接口，把上面主用地址粘贴进去</li>
+    <li>保存并激活，站点列表就是 AINA 这套</li>
+    <li>某个站打不开，先换备用地址；还不行就是站本身失效，等更新即可</li>
+  </ol>
+  <p class="note">直播线路会过期失效，这是直播源通病；失效频道会不定期换线更新，接口地址不用换。</p>
+
+  <footer>© AINA影视 · 接口免费使用</footer>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+function cp(id){
+  var t=document.getElementById(id).textContent.trim();
+  function done(){var e=document.getElementById('toast');e.classList.add('show');setTimeout(function(){e.classList.remove('show')},1600)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(function(){fallback(t);done()})}
+  else{fallback(t);done()}
+}
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(a)}
+</script>
+</body>
+</html>

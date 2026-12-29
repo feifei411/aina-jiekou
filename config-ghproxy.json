@@ -1,0 +1,151 @@
+{
+  "logo": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/logo.png",
+  "wallpaper": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/wallpaper.png",
+  "sites": [
+    {
+      "key": "py_guipian",
+      "name": "👻┆AINA┆鬼片大全",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/py/guipian.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_duanju",
+      "name": "📱┆AINA┆短剧大全",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/py/duanju.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_donghua",
+      "name": "🎬┆AINA┆动画大全",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/py/donghua.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_zhibo",
+      "name": "📺┆AINA┆直播频道",
+      "type": 3,
+      "api": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/py/zhibo.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "bfzy",
+      "name": "🌪️┆采集┆暴风资源",
+      "type": 1,
+      "api": "https://bfzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "ffzy",
+      "name": "✨┆采集┆非凡资源",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "modu",
+      "name": "🏙️┆采集┆魔都资源",
+      "type": 1,
+      "api": "https://caiji.moduapi.cc/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "360zy",
+      "name": "🔄┆采集┆360资源",
+      "type": 1,
+      "api": "https://360zy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "jyzy",
+      "name": "🦅┆采集┆金鹰资源",
+      "type": 1,
+      "api": "https://jyzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "ikun",
+      "name": "🐔┆采集┆iKun资源",
+      "type": 1,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    }
+  ],
+  "lives": [
+    {
+      "name": "AINA直播",
+      "type": 0,
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/live.m3u",
+      "epg": "https://epg.112114.xyz/pp.xml",
+      "ua": "okhttp/3.12.0"
+    },
+    {
+      "name": "AINA直播备用",
+      "type": 0,
+      "url": "https://gh-proxy.com/https://raw.githubusercontent.com/feifei411/aina-jiekou/main/live.txt",
+      "epg": "https://epg.112114.xyz/pp.xml",
+      "ua": "okhttp/3.12.0"
+    }
+  ],
+  "parses": [
+    {
+      "name": "直连解析",
+      "type": 0,
+      "url": ""
+    }
+  ],
+  "flags": [
+    "youku",
+    "qq",
+    "iqiyi",
+    "qiyi",
+    "letv",
+    "sohu",
+    "tudou",
+    "pptv",
+    "mgtv",
+    "wasu",
+    "bilibili",
+    "renrenmi"
+  ],
+  "ijk": [],
+  "ads": [
+    "mimg.0c1q0l.cn",
+    "www.google-analytics.com",
+    "hm.baidu.com",
+    "cnzz.mmstat.com",
+    "www.googletagmanager.com"
+  ]
+}
