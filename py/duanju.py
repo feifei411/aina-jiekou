@@ -785,7 +785,7 @@ class Spider(BaseSpider):
     UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
     UA_PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     HEADERS = {"User-Agent": UA}
-    TIMEOUT = 3.5       # 单次请求超时（秒）
+    TIMEOUT = 2.8       # 单次请求超时（秒）
     RACE_DEADLINE = 4  # 列表竞速总封顶（秒），到点用快照，别让佬干等
     DEAD_TTL = 30
 
@@ -1830,8 +1830,8 @@ class Spider(BaseSpider):
             while pending:
                 got = sum(1 for v in results.values() if v)
                 elapsed = time.time() - start
-                if (got >= 4 and elapsed >= 1.2) or (got >= 3 and elapsed >= 2.0) or (got >= 2 and elapsed >= 2.8) \
-                        or (got >= 1 and elapsed >= 4.5) or elapsed >= 7:
+                if (got >= 3 and elapsed >= 0.8) or (got >= 2 and elapsed >= 1.4) \
+                        or (got >= 1 and elapsed >= 2.2) or elapsed >= 4:
                     break
                 done, pending = wait(pending, timeout=0.25,
                                      return_when=FIRST_COMPLETED)
