@@ -1,15 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """生成 AINA 接口 config（多镜像版）+ 直播 m3u/txt。改站点后跑一遍再推 GitHub。"""
-import base64, json, re, zlib, os
+import base64, bz2, json, re, os
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = "feifei411/aina-jiekou"
 
+# 2026-12-30 佬真机反馈 jsdelivr 关梯慢/要开梯，逐条实测后换线：
+# 主用 jsdmirror（jsdelivr 国内镜像），备用 onmicrosoft（国内镜像）/gh-proxy，
+# 旧 jsdelivr/statically/fastly 保留作后备。每条配置内地址走自己那条线。
 BASES = {
-    "config.json": "https://cdn.jsdelivr.net/gh/%s@main" % REPO,
-    "config-fastly.json": "https://fastly.jsdelivr.net/gh/%s@main" % REPO,
+    "config.json": "https://cdn.jsdmirror.com/gh/%s@main" % REPO,
+    "config-onmicrosoft.json": "https://jsd.onmicrosoft.cn/gh/%s@main" % REPO,
     "config-ghproxy.json": "https://gh-proxy.com/https://raw.githubusercontent.com/%s/main" % REPO,
+    "config-jsdelivr.json": "https://cdn.jsdelivr.net/gh/%s@main" % REPO,
+    "config-githack.json": "https://rawcdn.githack.com/%s/main" % REPO,
+    "config-fastly.json": "https://fastly.jsdelivr.net/gh/%s@main" % REPO,
     "config-statically.json": "https://cdn.statically.io/gh/%s/main" % REPO,
     "config-raw.json": "https://raw.githubusercontent.com/%s/main" % REPO,
 }
@@ -37,9 +43,9 @@ CAT_CN = {"yangshi": "央视", "weishi": "卫视", "difang": "地方台",
 
 def channels():
     s = open(os.path.join(ROOT, "py/zhibo.py"), encoding="utf-8").read()
-    m = re.search(r"_CH_B64 = \((.*?)\)\n", s, re.S)
-    b64 = "".join(re.findall(r'"([^"]+)"', m.group(1)))
-    return json.loads(zlib.decompress(base64.b64decode(b64)))
+    m = re.search(r"_CH_B85 = \((.*?)\)\n", s, re.S)
+    b85 = "".join(re.findall(r'"([^"]+)"', m.group(1)))
+    return json.loads(bz2.decompress(base64.b85decode(b85)))
 
 
 def write_live():
