@@ -1,4 +1,7 @@
 # -*- coding: utf-8 -*-
+# 2026-12-30 速度优化：详情凑够线路先到先得（旧版固定等满7~10秒）、
+# 单请求超时4->3.5秒、竞速封顶6->4秒、死接口30秒跳过、首页/详情缓存、
+# B站超时缩短。功能与片单未动。
 # 短剧大全 py 站源（热门短剧打头，豪门总裁/古装宫廷/甜宠/逆袭战神/
 # 重生穿越/家庭年代/仙侠玄幻/漫剧）
 # 按佬的格式写的：Spider 类 + 同步入口，影视壳直接用。
@@ -782,9 +785,9 @@ class Spider(BaseSpider):
     UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
     UA_PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     HEADERS = {"User-Agent": UA}
-    TIMEOUT = 4        # 单次请求超时（秒）
-    RACE_DEADLINE = 6  # 列表竞速总封顶（秒），到点用快照，别让佬干等
-    DEAD_TTL = 90
+    TIMEOUT = 3.5       # 单次请求超时（秒）
+    RACE_DEADLINE = 4  # 列表竞速总封顶（秒），到点用快照，别让佬干等
+    DEAD_TTL = 30
 
     # (key, 名称, 域名, 短剧分类id, 真筛选, 能按演员搜, http可用)
     # 短剧分类 id 逐家核过 class 列表：暴风58/非凡36/电影天堂36/魔都38/
@@ -1011,6 +1014,21 @@ class Spider(BaseSpider):
         return out
 
     def _fetch(self, prov, params):
+        # 刚全连法失败的家 30 秒内直接跳过，别每次详情都陪它等满超时
+        dead = getattr(self, "_dead_cache", None)
+        if dead is None:
+            dead = self._dead_cache = {}
+        if dead.get(prov["key"], 0) > time.time():
+            raise Exception("接口暂不可用")
+        try:
+            data = self._fetch_once(prov, params)
+            dead.pop(prov["key"], None)
+            return data
+        except Exception:
+            dead[prov["key"]] = time.time() + self.DEAD_TTL
+            raise
+
+    def _fetch_once(self, prov, params):
         """向一家接口取 JSON：http域名（无SNI）-> https域名 -> DoH+IP直连。"""
         params = dict(params)
         params.setdefault("ac", "detail")
@@ -1203,6 +1221,9 @@ class Spider(BaseSpider):
 
     # ---------- 入口 ----------
     def homeContent(self, filter=False):
+        hc = getattr(self, "_home_cache", None)
+        if hc and time.time() - hc[0] < 300:
+            return hc[1]
         cls = [{"type_id": tid, "type_name": name} for tid, name in self.CATS]
 
         def task(prov):
@@ -1216,7 +1237,9 @@ class Spider(BaseSpider):
         lst = self._race([task(p) for p in self._providers()])
         if not lst:
             lst = self._snap_list("remen")[:20]
-        return {"class": cls, "filters": self._filters(), "list": lst}
+        result = {"class": cls, "filters": self._filters(), "list": lst}
+        self._home_cache = (time.time(), result)
+        return result
 
     def homeVideoContent(self):
         return {"list": self.homeContent(False)["list"]}
@@ -1399,7 +1422,7 @@ class Spider(BaseSpider):
         ex = ThreadPoolExecutor(max_workers=min(10, len(provs)))
         futs = {ex.submit(task(p)): p for p in provs}
         pending = set(futs)
-        end = time.time() + 8
+        end = time.time() + 5
         try:
             while pending and time.time() < end:
                 done, pending = wait(pending, timeout=max(0.1, end - time.time()),
@@ -1420,7 +1443,7 @@ class Spider(BaseSpider):
                 ex.shutdown(wait=False)
         return None
 
-    def _cat_fill(self, st, need, deadline_s=14):
+    def _cat_fill(self, st, need, deadline_s=8):
         end = time.time() + deadline_s
         while len(st["items"]) < need and not self._cat_exhausted(st) \
                 and time.time() < end:
@@ -1605,7 +1628,7 @@ class Spider(BaseSpider):
         if requests is not None and not getattr(self, "_bili_cookie", None):
             try:
                 r0 = requests.get("https://www.bilibili.com/",
-                                  headers=self._bili_headers(), timeout=6)
+                                  headers=self._bili_headers(), timeout=3)
                 buvid = r0.cookies.get("buvid3")
                 if buvid:
                     self._bili_cookie = "buvid3=" + buvid
@@ -1619,7 +1642,7 @@ class Spider(BaseSpider):
         for attempt in range(2):
             try:
                 if requests is not None:
-                    r = requests.get(url, params=params, headers=headers, timeout=6)
+                    r = requests.get(url, params=params, headers=headers, timeout=3)
                     data = r.json()
                 else:
                     qs = "&".join("%s=%s" % (k, quote(str(v)))
@@ -1630,7 +1653,7 @@ class Spider(BaseSpider):
                 last = data
             except Exception as e:
                 last = e
-            time.sleep(0.6 * (attempt + 1))
+            time.sleep(0.25 * (attempt + 1))
         if isinstance(last, dict):
             return last
         raise last or Exception("B站接口失败")
@@ -1721,6 +1744,12 @@ class Spider(BaseSpider):
     def detailContent(self, ids):
         if isinstance(ids, (list, tuple)):
             ids = ids[0] if ids else ""
+        dc = getattr(self, "_detail_cache", None)
+        if dc is None:
+            dc = self._detail_cache = {}
+        hit = dc.get(str(ids))
+        if hit and time.time() - hit[0] < 600:
+            return hit[1]
         key, oid, title, year = self._parse_vid(ids)
         vod, origin = None, None
         if key and key != "snap" and oid:
@@ -1748,7 +1777,7 @@ class Spider(BaseSpider):
                 return run
 
             found = self._race([task(p) for p in self._providers()
-                                if p["key"] != key], deadline=8)
+                                if p["key"] != key], deadline=5)
             if found:
                 origin, vod = found
         if vod is None:
@@ -1791,17 +1820,27 @@ class Spider(BaseSpider):
             return pkey, self._match_in(vod, prov)
 
         try:
-            from concurrent.futures import ThreadPoolExecutor, wait
+            from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
             ex = ThreadPoolExecutor(max_workers=9)
             fut_map = {ex.submit(run, job): job[0] for job in jobs}
             fut_map[ex.submit(lambda: ("bili", self._bili_line(vod)))] = "bili"
-            done, _pending = wait(fut_map, timeout=7)
-            for f in done:
-                try:
-                    pkey, lines = f.result()
-                    results[pkey] = lines
-                except Exception:
-                    pass
+            # 先到先得：凑够线就走，不等最慢那家/B站（旧版固定等满7~10秒）
+            pending = set(fut_map)
+            start = time.time()
+            while pending:
+                got = sum(1 for v in results.values() if v)
+                elapsed = time.time() - start
+                if (got >= 4 and elapsed >= 1.2) or (got >= 3 and elapsed >= 2.0) or (got >= 2 and elapsed >= 2.8) \
+                        or (got >= 1 and elapsed >= 4.5) or elapsed >= 7:
+                    break
+                done, pending = wait(pending, timeout=0.25,
+                                     return_when=FIRST_COMPLETED)
+                for f in done:
+                    try:
+                        pkey, lines = f.result()
+                        results[pkey] = lines
+                    except Exception:
+                        pass
             try:
                 ex.shutdown(wait=False, cancel_futures=True)
             except TypeError:
@@ -1841,7 +1880,9 @@ class Spider(BaseSpider):
             line_names = ["B站线"]
         item["vod_play_from"] = "$$$".join(line_names)
         item["vod_play_url"] = "$$$".join(line_urls)
-        return {"list": [item]}
+        result = {"list": [item]}
+        dc[str(ids)] = (time.time(), result)
+        return result
 
     # ---------- 播放 ----------
     def _proxy_base(self):
