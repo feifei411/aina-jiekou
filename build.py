@@ -11,7 +11,7 @@ REPO = "feifei411/aina-jiekou"
 # 旧 jsdelivr/statically/fastly 保留作后备。每条配置内地址走自己那条线。
 # 配置内文件地址钉 commit 号：@main 分支缓存最长 12 小时，purge 也刷不掉，
 # 钉号立刻是新版。改 py/live 后先推一版，再把 REF 更新成那版 commit 重跑本脚本再推。
-REF = "648995529b1148e00285a1e790e8de834428a003"
+REF = "1991310072f12de723d2d168000539ceee2270fc"
 BASES = {
     "config.json": "https://cdn.jsdmirror.com/gh/%s@%s" % (REPO, REF),
     "config-cn.json": "https://cdn.jsdmirror.com/gh/%s@%s" % (REPO, REF),
