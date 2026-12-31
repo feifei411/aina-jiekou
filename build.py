@@ -29,6 +29,7 @@ PY_SITES = [
     ("py_duanju", "📱┆AINA┆短剧大全", "py/duanju.py"),
     ("py_donghua", "🎬┆AINA┆动画大全", "py/donghua.py"),
     ("py_zhibo", "📺┆AINA┆直播频道", "py/zhibo.py"),
+    ("py_guanfang", "🏛️┆AINA┆官方聚合", "py/guanfang.py"),
 ]
 
 # 采集站兜底（2026-12-30 实测 ac=list 全部出数据）
