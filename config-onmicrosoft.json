@@ -1,12 +1,12 @@
 {
-  "logo": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/logo.png",
-  "wallpaper": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/wallpaper.png",
+  "logo": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/logo.png",
+  "wallpaper": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/wallpaper.png",
   "sites": [
     {
       "key": "py_guipian",
       "name": "👻┆AINA┆鬼片大全",
       "type": 3,
-      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/py/guipian.py",
+      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/guipian.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -16,7 +16,7 @@
       "key": "py_duanju",
       "name": "📱┆AINA┆短剧大全",
       "type": 3,
-      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/py/duanju.py",
+      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/duanju.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -26,7 +26,7 @@
       "key": "py_donghua",
       "name": "🎬┆AINA┆动画大全",
       "type": 3,
-      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/py/donghua.py",
+      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/donghua.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -36,7 +36,17 @@
       "key": "py_zhibo",
       "name": "📺┆AINA┆直播频道",
       "type": 3,
-      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/py/zhibo.py",
+      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/zhibo.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_guanfang",
+      "name": "🏛️┆AINA┆官方聚合",
+      "type": 3,
+      "api": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/guanfang.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -107,14 +117,14 @@
     {
       "name": "AINA直播",
       "type": 0,
-      "url": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/live.m3u",
+      "url": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/live.m3u",
       "epg": "https://epg.112114.xyz/pp.xml",
       "ua": "okhttp/3.12.0"
     },
     {
       "name": "AINA直播备用",
       "type": 0,
-      "url": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@0196e150ff220a11e1bd8fd9e9dce15a0f26c351/live.txt",
+      "url": "https://jsd.onmicrosoft.cn/gh/feifei411/aina-jiekou@2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/live.txt",
       "epg": "https://epg.112114.xyz/pp.xml",
       "ua": "okhttp/3.12.0"
     }
