@@ -1,12 +1,12 @@
 {
-  "logo": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/logo.png",
-  "wallpaper": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/wallpaper.png",
+  "logo": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/logo.png",
+  "wallpaper": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/wallpaper.png",
   "sites": [
     {
       "key": "py_guipian",
       "name": "👻┆AINA┆鬼片大全",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/guipian.py",
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/guipian.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -16,7 +16,7 @@
       "key": "py_duanju",
       "name": "📱┆AINA┆短剧大全",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/duanju.py",
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/duanju.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -26,7 +26,7 @@
       "key": "py_donghua",
       "name": "🎬┆AINA┆动画大全",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/donghua.py",
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/donghua.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -36,7 +36,7 @@
       "key": "py_zhibo",
       "name": "📺┆AINA┆直播频道",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/zhibo.py",
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/zhibo.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -46,7 +46,67 @@
       "key": "py_guanfang",
       "name": "🏛️┆AINA┆官方聚合",
       "type": 3,
-      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/py/guanfang.py",
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/guanfang.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_erxiao",
+      "name": "☁️┆云盘┆二小夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/erxiao.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_duoduo",
+      "name": "☁️┆云盘┆多多夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/duoduo.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_muou",
+      "name": "☁️┆云盘┆木偶夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/muou.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_ouge",
+      "name": "☁️┆云盘┆欧歌夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/ouge.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_wanou",
+      "name": "☁️┆云盘┆玩偶夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/wanou.py",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "changeable": 1
+    },
+    {
+      "key": "py_huajuan",
+      "name": "☁️┆云盘┆花卷夸克",
+      "type": 3,
+      "api": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/py/huajuan.py",
       "searchable": 1,
       "quickSearch": 1,
       "filterable": 1,
@@ -117,14 +177,14 @@
     {
       "name": "AINA直播",
       "type": 0,
-      "url": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/live.m3u",
+      "url": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/live.m3u",
       "epg": "https://epg.112114.xyz/pp.xml",
       "ua": "okhttp/3.12.0"
     },
     {
       "name": "AINA直播备用",
       "type": 0,
-      "url": "https://raw.githubusercontent.com/feifei411/aina-jiekou/2dd47a9959a9ca84d47a16d45c0c445e41bbd1bc/live.txt",
+      "url": "https://raw.githubusercontent.com/feifei411/aina-jiekou/648995529b1148e00285a1e790e8de834428a003/live.txt",
       "epg": "https://epg.112114.xyz/pp.xml",
       "ua": "okhttp/3.12.0"
     }
