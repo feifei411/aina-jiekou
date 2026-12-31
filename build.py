@@ -30,6 +30,12 @@ PY_SITES = [
     ("py_donghua", "🎬┆AINA┆动画大全", "py/donghua.py"),
     ("py_zhibo", "📺┆AINA┆直播频道", "py/zhibo.py"),
     ("py_guanfang", "🏛️┆AINA┆官方聚合", "py/guanfang.py"),
+    ("py_erxiao", "☁️┆云盘┆二小夸克", "py/erxiao.py"),
+    ("py_duoduo", "☁️┆云盘┆多多夸克", "py/duoduo.py"),
+    ("py_muou", "☁️┆云盘┆木偶夸克", "py/muou.py"),
+    ("py_ouge", "☁️┆云盘┆欧歌夸克", "py/ouge.py"),
+    ("py_wanou", "☁️┆云盘┆玩偶夸克", "py/wanou.py"),
+    ("py_huajuan", "☁️┆云盘┆花卷夸克", "py/huajuan.py"),
 ]
 
 # 采集站兜底（2026-12-30 实测 ac=list 全部出数据）
